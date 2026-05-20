@@ -3,7 +3,7 @@ package com.ossim.model;
 import java.awt.Color;
 
 public class SimThread {
-    // Removed global tidCounter
+    private static int arrivalCounter = 0;
 
     private final String tid;
     private final String pid;
@@ -18,6 +18,8 @@ public class SimThread {
     private int waitTime;
     private int turnaroundTime;
     private int startTick;
+    private final int arrivalOrder; // absolute creation order across all processes
+    private int lastReadyTick;      // clock tick when thread last entered READY state
     private int finishTick;
     private String syncStatus;
     private int memoryMB;
@@ -37,6 +39,8 @@ public class SimThread {
         this.waitTime = 0;
         this.turnaroundTime = 0;
         this.startTick = -1;
+        this.arrivalOrder = arrivalCounter++;
+        this.lastReadyTick = 0;
         this.finishTick = -1;
         this.syncStatus = "-";
         this.memoryMB = 64 + (int)(Math.random() * 192);
@@ -44,7 +48,9 @@ public class SimThread {
         this.algo = algo;
     }
 
-    public static void resetCounter() {}
+    public static void resetCounter() {
+        arrivalCounter = 0;
+    }
 
     // Getters
     public String getTid() { return tid; }
@@ -59,6 +65,8 @@ public class SimThread {
     public int getWaitTime() { return waitTime; }
     public int getTurnaroundTime() { return turnaroundTime; }
     public int getStartTick() { return startTick; }
+    public int getArrivalOrder() { return arrivalOrder; }
+    public int getLastReadyTick() { return lastReadyTick; }
     public int getFinishTick() { return finishTick; }
     public String getSyncStatus() { return syncStatus; }
     public int getMemoryMB() { return memoryMB; }
@@ -73,6 +81,7 @@ public class SimThread {
     public void incrementWaitTime() { waitTime++; }
     public void incrementTurnaround() { turnaroundTime++; }
     public void setStartTick(int t) { if (startTick < 0) startTick = t; }
+    public void setLastReadyTick(int t) { lastReadyTick = t; }
     public void setFinishTick(int t) { finishTick = t; }
     public void setSyncStatus(String s) { syncStatus = s; }
     public void incrementQuantum() { timeQuantumUsed++; }

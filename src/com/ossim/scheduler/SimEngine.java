@@ -48,6 +48,8 @@ public class SimEngine {
     // ---- Process / Thread management ----
     public SimProcess addProcess() {
         SimProcess p = new SimProcess(algo, defaultBurst, autoConfig);
+        // Fix: stamp lastReadyTick at creation so new threads don't cut the queue
+        p.getThreads().forEach(t -> t.setLastReadyTick(clock));
         processes.add(p);
         rebuildKthreads();
         rebuildSemaphores();
@@ -58,6 +60,8 @@ public class SimEngine {
         SimProcess p = processes.stream().filter(x -> x.getPid().equals(pid)).findFirst().orElse(null);
         if (p == null) return null;
         SimThread t = p.addThread(algo, defaultBurst, autoConfig);
+        // Fix: stamp lastReadyTick at creation so new thread goes to back of queue
+        if (t != null) t.setLastReadyTick(clock);
         rebuildKthreads();
         return t;
     }
@@ -160,6 +164,8 @@ public class SimEngine {
                 t.resetQuantum();
             } else if (algo == SchedulingAlgo.ROUND_ROBIN && t.getTimeQuantumUsed() >= timeQuantum) {
                 t.setStatus(ThreadStatus.READY);
+                // Fix: stamp lastReadyTick so preempted thread goes to back of FIFO queue
+                t.setLastReadyTick(clock);
                 events.add(new MoveEvent(t.getPid(), t.getTid(), "Core " + t.getAssignedCore(), "Preempted → Ready", t.getColor(), clock));
                 t.setAssignedCore(0);
                 t.resetQuantum();
@@ -172,6 +178,8 @@ public class SimEngine {
             t.incrementTurnaround();
             if (Math.random() < 0.30) {
                 t.setStatus(ThreadStatus.READY);
+                // Fix: stamp lastReadyTick so unblocked thread joins back of FIFO queue
+                t.setLastReadyTick(clock);
                 t.setSyncStatus("-");
                 events.add(new MoveEvent(t.getPid(), t.getTid(), "Waiting", "Ready", t.getColor(), clock));
             }
@@ -236,7 +244,12 @@ public class SimEngine {
                 String next = s.release();
                 if (next != null) {
                     SimThread nt = getThread(next);
-                    if (nt != null) { nt.setStatus(ThreadStatus.READY); nt.setSyncStatus("-"); }
+                    if (nt != null) {
+                        nt.setStatus(ThreadStatus.READY);
+                        // Fix: stamp lastReadyTick so sem-unblocked thread joins back of FIFO queue
+                        nt.setLastReadyTick(clock);
+                        nt.setSyncStatus("-");
+                    }
                 }
             }
         }
@@ -244,9 +257,15 @@ public class SimEngine {
 
     private Comparator<SimThread> getComparator() {
         switch (algo) {
-            case SJF:      return Comparator.comparingInt(SimThread::getRemainingTime);
-            case PRIORITY: return Comparator.comparingInt(SimThread::getPriority).reversed();
-            default:       return Comparator.comparingInt(t -> 0);
+            case SJF:
+                return Comparator.comparingInt(SimThread::getRemainingTime);
+            case PRIORITY:
+                return Comparator.comparingInt(SimThread::getPriority).reversed();
+            default:
+                // Fix: sort by lastReadyTick (FIFO arrival order in ready queue),
+                // break ties by absolute arrivalOrder (creation order) to prevent starvation
+                return Comparator.comparingInt(SimThread::getLastReadyTick)
+                                 .thenComparingInt(SimThread::getArrivalOrder);
         }
     }
 
