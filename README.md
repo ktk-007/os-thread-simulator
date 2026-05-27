@@ -133,3 +133,51 @@ Below is a short guide to every file in the repository and its role in the syste
 ---
 
 **Ownership**: Tharun (ktk-007) | **GitHub**: https://github.com/ktk-007/os-thread-simulator
+
+
+## Requirements
+
+- Java JDK 17 or above
+- VS Code / IntelliJ IDEA
+
+## How to Run
+
+Clone the repository:
+
+```bash
+git clone <repo-url>
+```
+
+Move to source directory:
+
+```bash
+cd os-thread-simulator/src
+```
+
+Compile the project:
+
+```bash
+javac com/ossim/Main.java
+```
+
+Run the simulator:
+
+```bash
+java com.ossim.Main
+```
+
+## Common Errors
+
+### package com.ossim.ui does not exist
+
+This happens if you compile from the wrong directory.
+
+Make sure to run commands from the `src` folder.
+
+Correct:
+
+```bash
+cd src
+javac com/ossim/Main.java
+java com.ossim.Main
+```

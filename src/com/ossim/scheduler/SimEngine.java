@@ -177,11 +177,16 @@ public class SimEngine {
             }
         });
 
-        // 3. Sort ready queue
-        List<SimThread> readyQ = all.stream()
-            .filter(t -> t.getStatus() == ThreadStatus.READY)
+        // Apply aging (if applicable)
+        applyAging(all);    
+
+        // 3. Sort Ready Queue
+        List<SimThread> readyQ=all.stream()
+            .filter(t -> t.getStatus()==ThreadStatus.READY)
             .sorted(getComparator())
             .collect(Collectors.toList());
+
+
 
         // 4. Assign to free cores
         Set<Integer> busyCores = all.stream()
@@ -241,6 +246,39 @@ public class SimEngine {
             }
         }
     }
+
+    private void applyAging(List<SimThread> threads) {
+
+    // Aging only makes sense for Priority scheduling
+    if (algo != SchedulingAlgo.PRIORITY) {
+        return;
+    }
+
+    final int WAIT_THRESHOLD = 5;
+    final int MAX_PRIORITY = 10;
+
+    for (SimThread t : threads) {
+
+        // Apply only to waiting/ready threads
+        if (t.getStatus() == ThreadStatus.READY) {
+
+            // If a thread waits too long,
+            // gradually increase its priority
+            if (t.getWaitTime() >= WAIT_THRESHOLD) {
+
+                int newPriority = Math.min(
+                        t.getPriority() + 1,
+                        MAX_PRIORITY
+                );
+
+                t.setPriority(newPriority);
+
+                // Reset wait counter after aging
+                t.resetWaitTime();
+            }
+        }
+    }
+}
 
     private Comparator<SimThread> getComparator() {
         switch (algo) {
