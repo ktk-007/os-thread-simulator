@@ -84,4 +84,14 @@ public class SimThread {
         if (burstTime == 0) return 100.0;
         return 100.0 * (burstTime - remainingTime) / burstTime;
     }
+
+
+
+    public void setPriority(int p) {
+        priority = p;
+    }
+
+    public void resetWaitTime() {
+        waitTime = 0;
+    }
 }
