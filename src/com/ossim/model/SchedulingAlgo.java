@@ -4,6 +4,7 @@ public enum SchedulingAlgo {
     FCFS("FCFS"),
     ROUND_ROBIN("Round Robin"),
     SJF("SJF"),
+    SRTF("SRTF"),
     PRIORITY("Priority");
 
     private final String label;
