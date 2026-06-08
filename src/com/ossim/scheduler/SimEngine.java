@@ -176,6 +176,39 @@ public class SimEngine {
                 events.add(new MoveEvent(t.getPid(), t.getTid(), "Waiting", "Ready", t.getColor(), clock));
             }
         });
+        if (algo == SchedulingAlgo.SRTF) {
+
+    List<SimThread> readyThreads = all.stream()
+        .filter(t -> t.getStatus() == ThreadStatus.READY)
+        .collect(Collectors.toList());
+
+    for (SimThread runningThread : all.stream()
+            .filter(t -> t.getStatus() == ThreadStatus.RUNNING)
+            .collect(Collectors.toList())) {
+
+        SimThread shortestReady = readyThreads.stream()
+            .min(Comparator.comparingInt(SimThread::getRemainingTime))
+            .orElse(null);
+
+        if (shortestReady != null &&
+            shortestReady.getRemainingTime()
+                < runningThread.getRemainingTime()) {
+
+            runningThread.setStatus(ThreadStatus.READY);
+
+            events.add(new MoveEvent(
+                runningThread.getPid(),
+                runningThread.getTid(),
+                "Running",
+                "Preempted → Ready",
+                runningThread.getColor(),
+                clock
+            ));
+
+            runningThread.setAssignedCore(0);
+        }
+    }
+}
 
         // 3. Sort ready queue
         List<SimThread> readyQ = all.stream()
@@ -246,6 +279,7 @@ public class SimEngine {
         switch (algo) {
             case SJF:      return Comparator.comparingInt(SimThread::getRemainingTime);
             case PRIORITY: return Comparator.comparingInt(SimThread::getPriority).reversed();
+            case SRTF: return Comparator.comparingInt(SimThread::getRemainingTime);
             default:       return Comparator.comparingInt(t -> 0);
         }
     }
