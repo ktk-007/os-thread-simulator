@@ -55,15 +55,12 @@ public class ProcessPanel extends JPanel {
         addBtn.setFont(Theme.HEAD_SM);
         addBtn.addActionListener(e -> { if (listener != null) listener.onAddProcess(); });
 
-        UIUtils.OutlinedButton resetBtn = UIUtils.makeButton("Reset", Theme.RED, Theme.RED);
-        resetBtn.setPreferredSize(new Dimension(220, 32));
-        resetBtn.addActionListener(e -> { if (listener != null) listener.onReset(); });
+       
 
         JPanel btnPanel = new JPanel(new BorderLayout(0, 4));
         btnPanel.setBackground(Theme.BG2);
         btnPanel.setBorder(new MatteBorder(1, 0, 0, 0, Theme.BORDER));
-        btnPanel.add(resetBtn, BorderLayout.NORTH);
-        btnPanel.add(addBtn, BorderLayout.SOUTH);
+        btnPanel.add(addBtn, BorderLayout.NORTH);
         add(btnPanel, BorderLayout.SOUTH);
     }
 

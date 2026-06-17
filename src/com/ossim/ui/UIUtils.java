@@ -48,7 +48,7 @@ public class UIUtils {
         UIManager.put("OptionPane.messageForeground",    Theme.TEXT);
         UIManager.put("OptionPane.font",                 Theme.LABEL);
         UIManager.put("Button.background",               Theme.BG2);
-        UIManager.put("Button.foreground",               Theme.TEXT);
+        UIManager.put("Button.foreground",               Color.BLACK);
         UIManager.put("Button.font",                     Theme.LABEL);
     }
 
