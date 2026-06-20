@@ -152,14 +152,20 @@ public class SimEngine {
                 events.add(new MoveEvent(t.getPid(), t.getTid(), "Core " + t.getAssignedCore(), "Done ✓", t.getColor(), clock));
                 t.setAssignedCore(0);
                 t.resetQuantum();
-            } else if (Math.random() < 0.10) {
-                t.setStatus(ThreadStatus.WAITING);
-                t.setSyncStatus("I/O Wait");
+            }  else if (Math.random() < 0.10) {
+               releaseSemaphores(t, events);
+
+             t.setStatus(ThreadStatus.WAITING);
+              t.setSyncStatus("I/O Wait");
                 events.add(new MoveEvent(t.getPid(), t.getTid(), "Core " + t.getAssignedCore(), "Waiting (I/O)", t.getColor(), clock));
                 t.setAssignedCore(0);
                 t.resetQuantum();
-            } else if (algo == SchedulingAlgo.ROUND_ROBIN && t.getTimeQuantumUsed() >= timeQuantum) {
-                t.setStatus(ThreadStatus.READY);
+            } else if (algo == SchedulingAlgo.ROUND_ROBIN
+        && t.getTimeQuantumUsed() >= timeQuantum) {
+
+    releaseSemaphores(t, events);
+
+    t.setStatus(ThreadStatus.READY);
                 events.add(new MoveEvent(t.getPid(), t.getTid(), "Core " + t.getAssignedCore(), "Preempted → Ready", t.getColor(), clock));
                 t.setAssignedCore(0);
                 t.resetQuantum();
