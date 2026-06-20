@@ -55,6 +55,7 @@ public class MainWindow extends JFrame {
             @Override public void onStart()         { handleStartPause(); }
             @Override public void onStep()          { doStep(); }
             @Override public void onConfigChanged() { refresh(); }
+             @Override public void onReset() {doReset();}
         });
 
         // Stack title bar + config bar in a single NORTH wrapper
@@ -162,13 +163,35 @@ public class MainWindow extends JFrame {
         // Engine listener calls refresh via onTick
     }
 
-    private void doReset() {
-        autoTimer.stop();
-        movementBar.clear();
-        engine.init();
-        refresh();
+private void doReset() {
+
+    Object[] options = {"Yes", "No"};
+
+int choice = JOptionPane.showOptionDialog(
+        this,
+        "Are you sure you want to reset the entire simulation?",
+        "Confirm Reset",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.WARNING_MESSAGE,
+        null,
+        options,
+        options[1]
+);
+
+    if (choice != JOptionPane.YES_OPTION) {
+        return;
     }
 
+    autoTimer.stop();
+
+    movementBar.clear();
+
+    engine.init();
+
+    topBar.resetStartState();
+
+    refresh();
+}
     private void refresh() {
         if (processPanel != null) processPanel.refresh();
         if (syncPanel != null) syncPanel.refresh();

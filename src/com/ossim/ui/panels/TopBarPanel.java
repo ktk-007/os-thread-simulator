@@ -5,6 +5,7 @@ import com.ossim.scheduler.SimEngine;
 import com.ossim.ui.Theme;
 import com.ossim.ui.UIUtils;
 
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -14,6 +15,7 @@ public class TopBarPanel extends JPanel {
     public interface TopBarListener {
         void onStart();
         void onStep();
+        void onReset();
         void onConfigChanged();
     }
 
@@ -28,6 +30,7 @@ public class TopBarPanel extends JPanel {
     private JLabel tqLabel, tqSpin, burstLabel, burstSpin;
     public  UIUtils.OutlinedButton startBtn;
     public  UIUtils.OutlinedButton stepBtn;
+    public UIUtils.OutlinedButton resetBtn;
     private boolean started = false;
 
     public TopBarPanel(SimEngine engine, TopBarListener listener) {
@@ -124,6 +127,12 @@ public class TopBarPanel extends JPanel {
         stepBtn.setPreferredSize(new Dimension(80, 34));
         stepBtn.addActionListener(e -> listener.onStep());
         right.add(stepBtn);
+
+      resetBtn = UIUtils.makeButton("Reset", Theme.BORDER2, Theme.TEXT);
+      resetBtn.setAccent(Color.GREEN, Color.GREEN);
+        resetBtn.setPreferredSize(new Dimension(80, 34));
+         resetBtn.addActionListener(e -> listener.onReset());
+       right.add(resetBtn);
 
         add(left, BorderLayout.CENTER);
         add(right, BorderLayout.EAST);
