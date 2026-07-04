@@ -127,7 +127,7 @@ Below is a short guide to every file in the repository and its role in the syste
 ## ROADMAP: FUTURE VERSIONS
 
 - **Stand-alone Windows EXE**: We are currently developing a full-fledged Windows application version.
-- **Native Installer**: Future releases will include a professional `.exe` installer (using `jpackage`), which wil bundle its own Java Runtime—no manual setup required.
+- **Native Installer**: Future releases will include a professional `.exe` installer (using `jpackage`), which will bundle its own Java Runtime—no manual setup required.
 - **Cross-Platform Bundles**: Standalone packages for Linux and macOS.
 
 ---
