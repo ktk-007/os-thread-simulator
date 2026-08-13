@@ -8,6 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyEvent;
 import java.util.List;
 
 public class MainWindow extends JFrame {
@@ -125,6 +126,37 @@ public class MainWindow extends JFrame {
         // ---- AUTO TIMER (slower) ----
         autoTimer = new Timer(AUTO_DELAY, e -> doStep());
         autoTimer.setRepeats(true);
+        KeyboardFocusManager.getCurrentKeyboardFocusManager()
+    .addKeyEventDispatcher(e -> {
+        if (e.getID() != KeyEvent.KEY_PRESSED) {
+            return false;
+        }
+
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_SPACE:
+    topBar.toggleStartFromKeyboard();
+    handleStartPause();
+    return true;
+
+            case KeyEvent.VK_RIGHT:
+                doStep();
+                return true;
+
+            case KeyEvent.VK_R:
+                doReset();
+                return true;
+
+            case KeyEvent.VK_N:
+                if (e.isControlDown()) {
+                    engine.addProcess();
+                    refresh();
+                    return true;
+                }
+                break;
+        }
+
+        return false;
+    });
 
         // ---- ENGINE LISTENER ----
         engine.setListener(new SimEngine.SimListener() {
@@ -162,12 +194,13 @@ public class MainWindow extends JFrame {
         // Engine listener calls refresh via onTick
     }
 
-    private void doReset() {
-        autoTimer.stop();
-        movementBar.clear();
-        engine.init();
-        refresh();
-    }
+   private void doReset() {
+    autoTimer.stop();
+    topBar.resetStartState();
+    movementBar.clear();
+    engine.init();
+    refresh();
+}
 
     private void refresh() {
         if (processPanel != null) processPanel.refresh();

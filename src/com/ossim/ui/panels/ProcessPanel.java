@@ -52,11 +52,13 @@ public class ProcessPanel extends JPanel {
 
         JButton addBtn = UIUtils.makeButton("+ Add Process", Theme.ACCENT, Theme.ACCENT);
         addBtn.setPreferredSize(new Dimension(220, 34));
+        addBtn.setToolTipText("Add new process (Ctrl+N)");
         addBtn.setFont(Theme.HEAD_SM);
         addBtn.addActionListener(e -> { if (listener != null) listener.onAddProcess(); });
 
         UIUtils.OutlinedButton resetBtn = UIUtils.makeButton("Reset", Theme.RED, Theme.RED);
         resetBtn.setPreferredSize(new Dimension(220, 32));
+        resetBtn.setToolTipText("Reset simulation (R)");
         resetBtn.addActionListener(e -> { if (listener != null) listener.onReset(); });
 
         JPanel btnPanel = new JPanel(new BorderLayout(0, 4));

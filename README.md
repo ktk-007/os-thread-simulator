@@ -110,13 +110,22 @@ Below is a short guide to every file in the repository and its role in the syste
 - **Thread Models**: Toggle between **1:1**, **Many-to-One**, and **Many-to-Many**.
 - **Controls**: Use **▶ Start/Pause** for automatic time progression or **⏭ Step** for tick-by-tick debugging.
 
-### 3. Managing Processes
+### 3. Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `Space` | Start / Pause simulation |
+| `→` | Advance simulation by one tick |
+| `R` | Reset simulation |
+| `Ctrl + N` | Add a new process |
+
+### 4. Managing Processes
 
 - **Add Process**: Creates a new process container with an initial thread.
 - **Add Thread**: In the left sidebar, click the process name to add more threads to it.
 - **Kill Process**: Instantly terminates all threads within that process.
 
-### 4. Reading the Visuals
+### 5. Reading the Visuals
 
 - **Gantt Chart**: Located in the first tab on the right; provides a timeline of execution.
 - **Sync Panel**: Watch for the lock icon to see which thread currently holds a semaphore.
