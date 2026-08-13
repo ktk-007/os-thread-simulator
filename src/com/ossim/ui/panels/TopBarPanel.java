@@ -117,11 +117,13 @@ public class TopBarPanel extends JPanel {
 
         startBtn = UIUtils.makeButton("Start", Theme.ACCENT, Theme.ACCENT);
         startBtn.setPreferredSize(new Dimension(80, 34));
+        startBtn.setToolTipText("Start/Pause (Space)");
         startBtn.addActionListener(e -> { toggleStart(); listener.onStart(); });
         right.add(startBtn);
 
         stepBtn = UIUtils.makeButton("Step", Theme.BORDER2, Theme.TEXT);
         stepBtn.setPreferredSize(new Dimension(80, 34));
+        stepBtn.setToolTipText("Step one tick (Right Arrow)");
         stepBtn.addActionListener(e -> listener.onStep());
         right.add(stepBtn);
 
@@ -132,19 +134,25 @@ public class TopBarPanel extends JPanel {
         updateVisibility();
     }
 
-
-
     private void toggleStart() {
-        started = !started;
-        if (started) {
-            startBtn.setText("Pause");
-            startBtn.setAccent(Theme.GREEN, new Color(0x0A0A0F));
-        } else {
-            startBtn.setText("Start");
-            startBtn.setAccent(Theme.ACCENT, Theme.ACCENT);
-        }
-        repaint();
+    started = !started;
+    updateStartButton();
+}
+
+public void toggleStartFromKeyboard() {
+    toggleStart();
+}
+
+private void updateStartButton() {
+    if (started) {
+        startBtn.setText("Pause");
+        startBtn.setAccent(Theme.GREEN, new Color(0x0A0A0F));
+    } else {
+        startBtn.setText("Start");
+        startBtn.setAccent(Theme.ACCENT, Theme.ACCENT);
     }
+    repaint();
+}
 
     public void resetStartState() {
         started = false;
