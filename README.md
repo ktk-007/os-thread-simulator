@@ -103,6 +103,7 @@ Below is a short guide to every file in the repository and its role in the syste
   - Ensure Java is installed.
   - You can simply **double-click the OSThreadSim.jar** file to launch the app.
   - Alternatively, use the terminal: `bash run.sh`.
+  - Or run directly with: `java -jar OSThreadSim.jar`.
 
 ### 2. Configuring the Simulation
 
@@ -127,7 +128,7 @@ Below is a short guide to every file in the repository and its role in the syste
 ## ROADMAP: FUTURE VERSIONS
 
 - **Stand-alone Windows EXE**: We are currently developing a full-fledged Windows application version.
-- **Native Installer**: Future releases will include a professional `.exe` installer (using `jpackage`), which wil bundle its own Java Runtime—no manual setup required.
+- **Native Installer**: Future releases will include a professional `.exe` installer (using `jpackage`), which will bundle its own Java Runtime—no manual setup required.
 - **Cross-Platform Bundles**: Standalone packages for Linux and macOS.
 
 ---
